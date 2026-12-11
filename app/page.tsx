@@ -2,6 +2,7 @@ import { Navbar } from "@/components/features/navbar";
 import { Hero } from "@/components/features/hero";
 import { Footer } from "@/components/features/footer";
 import { AmbientBackground } from "@/components/features/ambient-background";
+import { Snowfall } from "@/components/features/snowfall";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import dynamic from 'next/dynamic';
 
@@ -18,6 +19,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F5F6FA] dark:bg-[#070709] selection:bg-[#636B2F]/30 selection:text-[#3D4127] dark:selection:bg-[#D4DE95]/30 dark:selection:text-[#D4DE95] text-neutral-800 dark:text-neutral-200 relative overflow-x-hidden">
       <AmbientBackground />
       <LiquidWaterSurface />
+      <Snowfall />
       <div className="max-w-5xl lg:max-w-6xl mx-auto w-full px-6 lg:px-8 flex flex-col flex-1 relative z-10">
         <Navbar />
         <main className="flex-1 w-full pt-24 pb-16 space-y-32">

@@ -12,6 +12,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Real State Website",
+    isCaseStudy: true,
+    description: "",
+    problem: "",
+    solution: "",
+    impact: "",
+    link: "https://verrahomes.vercel.app/",
+    tech: ["Next.js", "Tailwind CSS", "Typescript", "React"],
+    img: null,
+  },
+  {
     title: "Prynt SaaS Platform",
     isCaseStudy: true,
     description: "An offline-first SaaS platform for SME print shop owners featuring automated Google Drive integration for customer uploads.",

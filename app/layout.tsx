@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -67,12 +68,13 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://xbnpbeddrltrtdomibad.supabase.co" />
       </head>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        {/* Applies the saved/system theme before first paint (no FOUC).
+            Uses next/script instead of a React-rendered <script> to avoid
+            React 19's "Encountered a script tag..." dev error. */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try{var t=localStorage.getItem("theme");var r=t==="light"||t==="dark"?t:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var d=document.documentElement;d.classList.remove("light","dark");d.classList.add(r);d.style.colorScheme=r;}catch(e){}`}
+        </Script>
+        <ThemeProvider defaultTheme="system" disableTransitionOnChange>
           <GsapProvider>
             <ScrollProgress />
             <TooltipProvider>
